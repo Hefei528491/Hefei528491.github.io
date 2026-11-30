@@ -72,7 +72,7 @@
       <div class="card">
         <h3>VPS 云服务器</h3>
         <p>VPS（Virtual Private Server，虚拟专用服务器）是把一台物理服务器用虚拟化技术（如 KVM）切成多台互相独立的小服务器，每台有自己的操作系统、root 权限和 SSH 登录，可以自己装软件、跑服务。按月租用，通常是非托管的：系统维护和备份要自己负责。它和只能跑指定环境的托管沙盒不同，是一台真正能自己做主的云电脑。</p>
-        <div class="status">进度：已了解概念，对比过 Vultr、DigitalOcean、RackNerd 等方案，还没正式开一台长期用</div>
+        <div class="status">进度：2026-11-30 买下第一台 RackNerd 1GB KVM（洛杉矶 DC03，Ubuntu 24.04），并完成全套安全加固</div>
       </div>
       <div class="card">
         <h3>域名邮箱 Domain Email</h3>
@@ -88,6 +88,11 @@
         <h3>API 接口</h3>
         <p>API（Application Programming Interface，应用程序编程接口）是程序和程序之间约定好的对话方式：人用服务靠网页界面，程序用服务靠 API。常见的 Web API 走 HTTP 协议，用端点网址、GET/POST 等方法和 JSON 参数发请求，服务器用状态码回复（200 成功、400 参数不对、403 权限不够、503 服务器忙）。API Key 是程序的身份证，绑定认证、权限和计费，只能走安全通道保管。</p>
         <div class="status">进度：已在用 Cloudflare、Gemini、xAI、Parallel 的 API，key 均经安全入口存入（2026-11-27 系统学完概念）</div>
+      </div>
+      <div class="card">
+        <h3>Linux 服务器加固</h3>
+        <p>新服务器上线先加固再使用：系统更新（apt）、中文语言包、BBR 网络加速、ufw 防火墙、把 SSH 从默认 22 端口改到高位端口、fail2ban 自动封禁猜密码的 IP，最后用 ED25519 密钥登录并关掉密码登录。Ubuntu 24.04 改 SSH 端口要注意 systemd 的 ssh.socket 激活机制，只改 sshd_config 不生效。SSH 进不去时还有控制面板的 VNC 控制台和密码重置做救援通道。</p>
+        <div class="status">进度：2026-11-30 在自己的 RackNerd 服务器上全套实操完成，SSH 仅 52222 端口 + 密钥登录</div>
       </div>
     </div>
   </section>
