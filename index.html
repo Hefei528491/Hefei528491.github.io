@@ -92,7 +92,7 @@
       <div class="card">
         <h3>Linux 服务器加固</h3>
         <p>新服务器上线先加固再使用：系统更新（apt）、中文语言包、BBR 网络加速、ufw 防火墙、把 SSH 从默认 22 端口改到高位端口、fail2ban 自动封禁猜密码的 IP，最后用 ED25519 密钥登录并关掉密码登录。Ubuntu 24.04 改 SSH 端口要注意 systemd 的 ssh.socket 激活机制，只改 sshd_config 不生效。SSH 进不去时还有控制面板的 VNC 控制台和密码重置做救援通道。之后又按清单复核了一遍，补上了自动安全更新（unattended-upgrades），安全补丁会自动安装。又建了普通用户并禁用 root 直接登录，日常用普通用户加 sudo 管理；还发现控制面板的附加配置会覆盖主配置，改完要用 sshd -T 看实际生效值才算数。</p>
-        <div class="status">进度：2026-11-30 全套实操完成（SSH 仅 52222 端口 + 密钥登录）；2026-12-01 补上自动安全更新，并完成普通用户切换（禁用 root 直登）</div>
+        <div class="status">进度：2026-11-30 全套实操完成（SSH 改高位端口 + 密钥登录）；2026-12-01 补上自动安全更新，并完成普通用户切换（禁用 root 直登）</div>
       </div>
       <div class="card">
         <h3>sing-box 三协议节点</h3>
